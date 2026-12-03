@@ -1,0 +1,21 @@
+// Drop-in replacement for lib/ai/stockfish_adapter.dart used by
+// tool/disable_stockfish.sh when the native `stockfish` plugin cannot be built.
+import 'engine_interface.dart';
+
+class StockfishEngine implements ChessAiEngine {
+  @override
+  String get name => 'Stockfish (unavailable)';
+  bool get isReady => false;
+  @override
+  Future<bool> init() async => false;
+  @override
+  Future<AiMoveResult?> search(String fen,
+          {required int depth,
+          required int movetimeMs,
+          int? skill,
+          Map<String, int> repetitions = const {},
+          int randomMarginCp = 0}) async =>
+      null;
+  @override
+  Future<void> dispose() async {}
+}
