@@ -22,7 +22,8 @@ val hasReleaseKey = keystoreProps.getProperty("storeFile") != null
 android {
     namespace = "com.chessroyale.game"
     compileSdk = 35
-    ndkVersion = flutter.ndkVersion
+    // Several plugins (Firebase, sqflite, audioplayers, stockfish...) require NDK 27.
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
